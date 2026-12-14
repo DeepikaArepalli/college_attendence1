@@ -1,0 +1,14 @@
+{% extends "base.html" %}{% block content %}
+<div class="card"><h1>{{ student.name }}</h1>
+<p class="hint">Roll No: {{ student.roll_no }} · {{ student.department or '' }}</p>
+<table><tr><th>Course</th><th>Held</th><th>Present</th><th>%</th></tr>
+{% for r in data %}<tr><td>{{ r.code }} - {{ r.name }}</td><td>{{ r.total }}</td><td>{{ r.present }}</td>
+<td class="{{ 'low' if r.low else 'ok' }}">{{ r.percent }}%{% if r.low %} ⚠{% endif %}</td></tr>
+{% else %}<tr><td colspan="4">No courses yet.</td></tr>{% endfor %}</table>
+<p class="hint">Minimum required: {{ min_percent }}%</p></div>
+<div class="card"><h2>Recent records</h2>
+<table><tr><th>Date</th><th>Course</th><th>Status</th></tr>
+{% for r in recent %}<tr><td>{{ r.date }}</td><td>{{ r.code }}</td>
+<td class="{{ 'ok' if r.status == 'P' else 'low' }}">{{ 'Present' if r.status == 'P' else 'Absent' }}</td></tr>
+{% else %}<tr><td colspan="3">Nothing recorded yet.</td></tr>{% endfor %}</table></div>
+{% endblock %}

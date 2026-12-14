@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% block content %}
+<div class="card"><h1>Dashboard</h1>
+<div class="stats">
+  <div class="stat"><b>{{ stats.students }}</b>Students</div>
+  <div class="stat"><b>{{ stats.courses }}</b>Courses</div>
+  <div class="stat"><b>{{ stats.today }}</b>Present today</div>
+</div></div>
+<div class="card"><a class="btn" href="{{ url_for('mark') }}">Mark today's attendance</a></div>
+{% endblock %}

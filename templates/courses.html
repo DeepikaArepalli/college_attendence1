@@ -1,0 +1,13 @@
+{% extends "base.html" %}{% block content %}
+<div class="card"><h2>Add Course</h2>
+<form method="post" class="row">
+  <input name="code" placeholder="Code (e.g. CS101)" required>
+  <input name="name" placeholder="Course name" required>
+  <button>Add</button>
+</form></div>
+<div class="card"><h2>Courses</h2>
+<table><tr><th>Code</th><th>Name</th><th></th></tr>
+{% for c in courses %}<tr><td>{{ c.code }}</td><td>{{ c.name }}</td>
+<td><form method="post" action="{{ url_for('delete_course', cid=c.id) }}" onsubmit="return confirm('Delete course and its attendance?')"><button class="danger">Delete</button></form></td></tr>
+{% else %}<tr><td colspan="3">No courses yet.</td></tr>{% endfor %}</table></div>
+{% endblock %}

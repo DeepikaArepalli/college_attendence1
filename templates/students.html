@@ -1,0 +1,16 @@
+{% extends "base.html" %}{% block content %}
+<div class="card"><h2>Add Student</h2>
+<form method="post" class="row">
+  <input name="roll_no" placeholder="Roll number" required>
+  <input name="name" placeholder="Full name" required>
+  <input name="department" placeholder="Department">
+  <input name="year" type="number" min="1" max="6" placeholder="Year">
+  <button>Add</button>
+</form>
+<p class="hint">Student login = roll number, initial password = roll number.</p></div>
+<div class="card"><h2>Students ({{ students|length }})</h2>
+<table><tr><th>Roll No</th><th>Name</th><th>Dept</th><th>Year</th><th></th></tr>
+{% for s in students %}<tr><td>{{ s.roll_no }}</td><td>{{ s.name }}</td><td>{{ s.department or '' }}</td><td>{{ s.year or '' }}</td>
+<td><form method="post" action="{{ url_for('delete_student', sid=s.id) }}" onsubmit="return confirm('Delete this student and their records?')"><button class="danger">Delete</button></form></td></tr>
+{% else %}<tr><td colspan="5">No students yet.</td></tr>{% endfor %}</table></div>
+{% endblock %}

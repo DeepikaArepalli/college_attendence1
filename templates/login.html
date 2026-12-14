@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% block content %}
+<div class="card login"><h2>Login</h2>
+<form method="post">
+  <input name="username" placeholder="Username / Roll number" required autofocus>
+  <input name="password" type="password" placeholder="Password" required>
+  <button style="width:100%">Sign in</button>
+</form>
+<p class="hint">Admin: admin / admin123<br>Students: roll number / roll number (change after first login)</p>
+</div>{% endblock %}

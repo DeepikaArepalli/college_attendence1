@@ -1,0 +1,24 @@
+{% extends "base.html" %}{% block content %}
+<div class="card"><h2>Mark Attendance</h2>
+<form method="get" class="row">
+  <select name="course_id" required>
+    <option value="">Select course</option>
+    {% for c in courses %}<option value="{{ c.id }}" {{ 'selected' if c.id == course_id }}>{{ c.code }} - {{ c.name }}</option>{% endfor %}
+  </select>
+  <input type="date" name="date" value="{{ day }}" required>
+  <button>Load</button>
+</form></div>
+{% if course_id %}
+<div class="card">
+<form method="post">
+  <input type="hidden" name="course_id" value="{{ course_id }}">
+  <input type="hidden" name="date" value="{{ day }}">
+  <table><tr><th>Present</th><th>Roll No</th><th>Name</th></tr>
+  {% for s in students %}<tr>
+    <td><input type="checkbox" name="present_{{ s.id }}" {{ 'checked' if existing.get(s.id, 'P') == 'P' }}></td>
+    <td>{{ s.roll_no }}</td><td>{{ s.name }}</td></tr>
+  {% else %}<tr><td colspan="3">Add students first.</td></tr>{% endfor %}
+  </table><br>
+  {% if students %}<button name="save" value="1">Save attendance</button>{% endif %}
+</form></div>
+{% endif %}{% endblock %}
